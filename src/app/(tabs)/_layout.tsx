@@ -14,6 +14,10 @@ export default function TabLayout() {
        <Tabs.Screen
         name="completed"
         options={{title:'Completed'}}/>
+        
+        <Tabs.Screen
+          name="add_task"
+          options={{title:'Add Task'}}/>
     </Tabs>
   );
 }
