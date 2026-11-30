@@ -21,6 +21,8 @@ export async function initializeDB(db: SQLiteDatabase) {
       courseID integer, 
       dueDate text not null, 
       dueTime text not null, 
+      type text not null default 'Homework',
+      urgency integer not null default 2, 
       isComplete integer not null default 0, 
       foreign key (courseID) references courses(id)
     );

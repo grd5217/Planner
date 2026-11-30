@@ -3,6 +3,7 @@ import {useState} from 'react';
 import {router} from 'expo-router';
 import type { Task } from '@/src/types/Task';
 import { useSQLiteContext } from 'expo-sqlite';
+import useTask from '@/src/hooks/useTask';
 
 type AssignmentType = Task['Type'];
 const taskTypes: AssignmentType[] = [
@@ -16,7 +17,7 @@ const taskTypes: AssignmentType[] = [
 
 
 export default function AddTaskScreen() {
-  const db = useSQLiteContext();
+  const {addTask} = useTask();
   const [title, setTitle] = useState("");
   const [dueDate, setDueDate] = useState("");
   const [dueTime, setDueTime] = useState("");
@@ -51,11 +52,17 @@ export default function AddTaskScreen() {
 
       const id = Date.now().toString();
 
-      await db.runAsync(
-        `Insert into tasks
-          (id, title, dueDate, dueTime, isComplete)
-        values (?, ?, ?, ?, ?)`, id, title.trim(), dueDate, dueTime, 0
-      );
+      const newTask: Task = {
+        id: Date.now().toString(), 
+        Title: title.trim(), 
+        DueDate: parsedDate, 
+        DueTime: parsedTime, 
+        Type: type, 
+        Urgency: Number(urgency), 
+        isComplete: false,
+      }
+
+      await addTask(newTask);
       router.back();
     }
 

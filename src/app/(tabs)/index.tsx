@@ -1,10 +1,11 @@
 import { Text, View, StyleSheet, FlatList, Pressable} from "react-native";
-import { Task } from "@/src/types/Task";
 import { TaskCard } from "@/src/components/TaskCard";
 import { router } from "expo-router";
+import useTask from "@/src/hooks/useTask";
 
 export default function TasksScreen() {
-  const tasks: Task[] = [];
+  const {tasks, loading} = useTask();
+
   return (
     <View style={styles.container}>
       <Text style={styles.header}>Your Uncompleted Tasks:</Text>
@@ -14,14 +15,21 @@ export default function TasksScreen() {
         <Text>+ Add Task</Text>
       </Pressable>
 
-      <FlatList
+      {loading ? (
+        <Text>Loading tasks...</Text>
+      ) : (
+        <FlatList
         data={tasks}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => <TaskCard task={item} onPress={() => {}} />}
+        renderItem={({ item }) => (
+          <TaskCard task={item} onPress={() => {}} />
+        )}
         ListEmptyComponent={
           <Text>No tasks yet. Add a task to get started.</Text>
-        }
-      ></FlatList>
+        }>
+
+        </FlatList>
+      )}
     </View>
   );
 }

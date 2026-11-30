@@ -15,7 +15,7 @@ export type Task = {
   DueTime: Date;
   DueDate: Date;
   Type: AssignmentType;
-  Urgency: Number;
+  Urgency: number;
   isComplete: boolean;
 };
 

@@ -1,6 +1,7 @@
 import { Stack } from "expo-router";
 import { SQLiteProvider } from "expo-sqlite";
 import { initializeDB } from "../services/database";
+import { TaskProvider } from "../context/TaskContext";
 
 export default function RootLayout() {
   return (
@@ -8,7 +9,9 @@ export default function RootLayout() {
       databaseName="planner.db"
       onInit={initializeDB}>
 
-      <Stack screenOptions={{headerShown: false}}/>
+      <TaskProvider>
+        <Stack screenOptions={{headerShown: false}}/>
+      </TaskProvider>
     </SQLiteProvider>
   )
 }
