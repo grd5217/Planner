@@ -2,6 +2,7 @@ import { SQLiteDatabase } from "expo-sqlite";
 import { Task } from "../types/Task";
 
 
+//define structure of task as stored in db
 type taskRow = {
   id: number;
   title: string;
@@ -13,6 +14,7 @@ type taskRow = {
   isComplete: number;
 };
 
+//retrieves all completed tasks from db
 export async function getTasks(db: SQLiteDatabase): Promise<Task[]>{
   const rows = await db.getAllAsync<taskRow>(
     `select * from tasks where isComplete = 0;`
@@ -30,6 +32,7 @@ export async function getTasks(db: SQLiteDatabase): Promise<Task[]>{
   }))
 }
 
+//save new task into db
 export async function addTask(
   db:SQLiteDatabase, 
   task: Task

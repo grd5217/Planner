@@ -1,5 +1,6 @@
 import type { SQLiteDatabase } from "expo-sqlite";
 
+//basic db for tasks and courses
 export async function initializeDB(db: SQLiteDatabase) {
   await db.execAsync(`
     PRAGMA foreign_keys = ON;

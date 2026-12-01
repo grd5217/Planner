@@ -1,17 +1,20 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Task } from "../types/Task";
 
+//props that must be passed into task card
 type Props = {
   task: Task;
   onPress: () => void;
 }
 
 export function TaskCard({task, onPress}: Props) {
+  //3 = red, 2 = orange, 1 = green
   const urgencyColor = 
     task.Urgency === 3 ? "red" : 
     task.Urgency === 2 ? "#D97706" 
     : "#16A34A";
 
+  //3 = high, 2 = med, 1 = low
   const urgencyLabel = 
     task.Urgency === 3 ? "High" : 
     task.Urgency === 2 ? "Medium" 

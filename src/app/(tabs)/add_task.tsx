@@ -2,11 +2,12 @@ import {View, Text, StyleSheet, TextInput, Pressable, ScrollView } from 'react-n
 import {useState} from 'react';
 import {router} from 'expo-router';
 import type { Task } from '@/src/types/Task';
-import { useSQLiteContext } from 'expo-sqlite';
 import useTask from '@/src/hooks/useTask';
 import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker';
 
+//avail options match type in task
 type AssignmentType = Task['Type'];
+//list of assignment types user can select
 const taskTypes: AssignmentType[] = [
   'Quiz',
   'Exam', 
@@ -16,8 +17,9 @@ const taskTypes: AssignmentType[] = [
   'Study',
 ] 
 
-
+//screen where a user adds a new task
 export default function AddTaskScreen() {
+  //init vars
   const {addTask} = useTask();
   const [title, setTitle] = useState("");
   const [dueDate, setDueDate] = useState("");
@@ -29,27 +31,30 @@ export default function AddTaskScreen() {
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
 
+  //save entered data
   async function handleSave() {
-    if (!title.trim() || !dueDate.trim() || !dueTime.trim()) {
+    if (!title.trim() || !dueDate.trim() || !dueTime.trim()) {  //invalid info
       setError('Please fill in the title, due date, and due time.');
       alert('Please fill in the title, due date, and due time.');
       return;
     }
-
-
+    //valid info, allow user to continue
     setSaving(true);
     setError('');
 
     try{
+      //convert selected date and time into date objs
       const parsedDate = new Date(`${dueDate}T00:00:00`);
       const parsedTime = new Date(`2000-01-01T${dueTime}:00`);
 
+      //check if both are valid
       if (isNaN(parsedDate.getTime()) || isNaN(parsedTime.getTime())) {
         setError('Please enter a valid date and time.');
         alert('Please enter a valid date and time.');
         return;
       }
 
+      //create new task obj using info entered by user
       const newTask: Task = {
         id: Date.now().toString(), 
         Title: title.trim(), 
@@ -60,11 +65,12 @@ export default function AddTaskScreen() {
         isComplete: false,
       }
 
+      //saves task, returns to last screen
       await addTask(newTask);
       router.back();
     }
 
-    catch (error){
+    catch (error){  //displays error when saving fails
       setError("Could not save task")
       alert("Could not save task.");
     }
